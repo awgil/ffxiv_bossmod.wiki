@@ -1,8 +1,6 @@
-# Making a simple module 101! Veyn's Bossmod Module Guide
+# How do I go about starting to make a module? 
 
-## How do I go about starting to make a module? 
-
-### Recording
+## Recording
 
 You have 2 options that you can do now a days:
 
@@ -16,7 +14,7 @@ Both are valid, personally I like to have it auto-record so I can go through aft
 
 Get to the boss in question, keep dps to a minimal, and you want to see *-every-* mechanic that the boss has. That way you don't have to go back in later because somehow you missed 1 mechanic and have to sit there for a round 2. (Most basic dungeons don't require sitting for a long time, but things like alliance raids can have multiple mechanics that are missed).
 
-### Coding/Creating Initial Module
+## Coding/Creating Initial Module
 - If you weren't already, it helps having a coding software to do this (visual studio has a free version that everyone can use, if you like paid software I know some developers use FreeRider)
 
 If you want an empty base to start off with, here's what you can paste into the new file:
