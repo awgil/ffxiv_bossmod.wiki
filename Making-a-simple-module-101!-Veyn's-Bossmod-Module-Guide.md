@@ -38,7 +38,7 @@ public enum AID : uint
     }
 }
 
-[ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "YourNameHere", GroupType = BossModuleInfo.GroupType.CFC, GroupID = x, NameID = y)]
+[ModuleInfo(BossModuleInfo.Maturity.WIP, Contributors = "YourNameHere", GroupType = BossModuleInfo.GroupType.CFC, GroupID = x, NameID = y)]
 public class BossName(WorldState ws, Actor primary) : BossModule(ws, primary, new(-600, -300), new ArenaBoundsCircle(20));
 ```
 
@@ -67,6 +67,14 @@ public BossNameStates(BossModule module) : base(module)
 ```c#
 [ModuleInfo(BossModuleInfo.Maturity.Contributed, Contributors = "YourNameHere", GroupType = BossModuleInfo.GroupType.CFC, GroupID = x, NameID = y)]
 ```
+* Maturity -- `Maturity.WIP` | `Maturity.Contributed` | `Maturity.Verified`
+  * `Maturity.WIP` - Works, but not fully complete/there's still mechanics that either need to be added, tweaked, or just overall makes sure it works  
+  * `Maturity.Contributed` - **SHOULD** be a fully complete module (all the mechanics are in there, AOE sizes are correct). Hasn't been checked over by the developer of the plugin, but should be 99% complete/should have majority of the kinks worked out  
+  * `Maturity.Verified` - Veyn has either checked the module himself and seen that it works properly/as it should/the code is clean, or they created it themself (which at that point should also be at the level that is expected for the modules).   
+
+Typically you want to start at WIP, and only put it as contributed once you know it all works as it should.
+
+
 * Contributors = "" -- This is where you put whatever penname you would like here
 * GroupID = x -- ***_In place of x, you want to put the zone location of where this boss takes place at._** To find this, either open up the massive spreadsheet through godbert (or if you have snd installed, you can use the built in spreadsheet browser there) and you'll find it under `contentfindercondition`
 
