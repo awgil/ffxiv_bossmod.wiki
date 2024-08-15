@@ -23,7 +23,6 @@ namespace BossMod.Expansion.ContentType.ContentName.BossName;
 
 public enum OID : uint
 {
-    Helper = 0x233C, // R0.500, x?, Helper type
 }
 
 public enum AID : uint
