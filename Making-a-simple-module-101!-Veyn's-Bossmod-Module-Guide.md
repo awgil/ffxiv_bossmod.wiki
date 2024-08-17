@@ -48,11 +48,11 @@ There's a lot to break down here, so let's start from the top here:
 namespace BossMod.Expansion.ContentType.ContentName.BossName;
 ```
 The things that you need to edit:  
-* Expansion -- What expansion is this in?   
-  * RealmReborn | Heavensward | Stormblood | Shadowbringers | Endwalker | Dawntrail  
-* ContentType -- What content is it? Dungeon? Trial? Extreme? Deep Dungeon?   
-* ContentName -- What is this from? Castrum3ElectricBoogalo? EurekaOrthos | -- Usually put the name of the dungeon/content here  
-* BossName -- Good formatting for this is usually the following (especially in dungeons).   
+* `Expansion` -- What expansion is this in?   
+  * `RealmReborn` | `Heavensward` | `Stormblood` | `Shadowbringers` | `Endwalker` | `Dawntrail`  
+* `ContentType` -- What content is it? Dungeon? Trial? Extreme? Deep Dungeon?   
+* `ContentName` -- What is this from? Castrum3ElectricBoogalo? EurekaOrthos | -- Usually put the name of the dungeon/content here  
+* `BossName` -- Good formatting for this is usually the following (especially in dungeons).   
 
 **_Do note: this is used in the rest of the script as well, so remember to reference it a lot_**  
 
