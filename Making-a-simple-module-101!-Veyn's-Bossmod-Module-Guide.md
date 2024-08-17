@@ -172,9 +172,68 @@ Once this is all created and done right, you just have to build the plugin yours
 
 ### How to create attack hints for the minimap. 
 
-Now that the above is done and you've build the plugin, you should be able to start grabbing the important information from the replay's. Re-open the replay management ui, and find the replay that you have saved on your pc:  
-![image](https://github.com/user-attachments/assets/599f1f54-16de-4605-a204-9bb9b3fa471c)
+Now that the above is done and you've build the plugin, you should be able to start grabbing the important information from the replay's. Re-open the replay management ui, and find the replay that you have saved on your pc and re-open it. 
 
+**_If the build/module is set up correctly, you should see this_**  
+![image](https://github.com/user-attachments/assets/1fe2be03-1aa2-49e0-82ed-b91667a4e2e6)
+
+The area between the green dot and the red dot (if you're color blind, the two dots on the right) is your module!  
+![image](https://github.com/user-attachments/assets/525118ab-0616-46d9-b5df-26dba62592ec)
+
+When you're timelaps is between those two dots, it should show you the minimap for that boss.  
+
+Now that you have that, you're going to want to open up `Analysis` and you should see a a dropdown for the boss in that replay now  
+![image](https://github.com/user-attachments/assets/f435e3c2-787b-4125-a0f5-fb243981be8e)
+
+Opening that dropdown in itself will give you the following  
+![image](https://github.com/user-attachments/assets/75a54e92-6d79-46e0-b90a-1c8a42d15880)
+
+What you're going to want to do is **_Right Click_** the `Participant Info` dropdown, and you should get the following window  
+![image](https://github.com/user-attachments/assets/d4ac2015-cc66-4ac0-8e2c-db82242a03fc)
+
+Typically, you really only want to do `Generate missing enum values for boss module` because this will only grab the info that you're currently missing in the module and won't re-create un-necessary information again. 
+
+Once you select that, go back to your code editor, and page it below `public enum OID : uint`. It should look similar to the following:
+```c#
+public enum OID : uint
+{
+    Boss = 0x3D54, // R1.800, x?
+    PachypodiumMine = 0x3D55, // R1.500, x9
+}
+```
+Usually, it will have `_Gen_NameofEnemyHere`, you want to remove it to *-just-* have the name of the enemy. 
+
+* For `Ability info`, typically I just do a `Generate enum for boss module` since I have no data that would go under `public enum AID : uint`
+* `Status info`, `Icon info`, and `Tether info` are on a fight by fight basis, and sometimes you'll need them for bosses, other times you won't. They're all self explanitory in itself (status shows you the status's in the fight, icon if there's any special icons/effects that happens on enemies/players [limit cut dots for example, tb circle], and tether info if you have a "drag x amount of distance from the boss`
+
+
+This is what I got from the floor 10 Orthos boss for example from `Ability Info`
+```c#
+public enum AID : uint
+{
+    _AutoAttack_Attack = 6499, // Boss->player, no cast, single-target
+    _Weaponskill_AuthoritativeShriek = 31477, // Boss->self, 3.0s cast, single-target
+    _Spell_Mandrashock = 31478, // 3D55->self, 5.0s cast, range 10 circle
+    _Spell_Mandrastorm = 31479, // Boss->self, 5.0s cast, range 60 circle
+    _Spell_Mandrashock = 32700, // 3D55->self, 8.0s cast, range 10 circle
+}
+```
+
+You'll notice there's a lot of details here, so breaking it down:  
+* You'll want to shorten down all the attacks to just the base name. `_Spell_Mandrastorm` -> `Mandrastorm` for example. 
+* You'll also notice that each of them tell you from what point they originate, and who it's targeting. This can be useful to tell what kind of attack you need to write, as well as the range of the attack + what shape it is (thank you veyn for making this so detailed). 
+  * SOMETIMES. There can be missing information that just isn't extracted, or it's a pain to find sometimes. If this ever happens, you can expand the `Ability info` tab, find the skill/spell in question, and within there is a *-whole-* bunch of information about the attack (range, drop-off, cast time... ect). 
+* You'll also notice that I have 2 spells with the exact same name, but different cast times/ID's. This is because the 1st shock `31478` has only 4-5 of them going off at the same time, while the 2nd one `32700` has them going off in a titan style fashion, while also having a longer cast time. Make sure to name these in a way that you can tell what is what for later, but also make it legible and easy for people to understand *-what the fuck it is-* in case they need to go back and edit it later. 
+
+This is how mine is looking so far for example.
+
+```c#
+    Attack = 6499, // Boss->player, no cast, single-target // direct auto attack
+    AuthoritativeShriek = 31477, // Boss->self, 3.0s cast, single-target // Activates the PachypodiumMine on the floor
+    MandrashockSingle = 31478, // 3D55->self, 5.0s cast, range 10 circle // Floor drones casting at the same time, usually within a pattern
+    MandrashockTitan = 32700, // 3D55->self, 8.0s cast, range 10 circle // Floor drones casting in a titan-formation
+    Mandrastorm = 31479, // Boss->self, 5.0s cast, range 60 circle // Proximity AOE from boss
+```
 
 
 -- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise.
