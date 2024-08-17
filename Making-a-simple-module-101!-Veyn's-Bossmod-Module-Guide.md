@@ -23,10 +23,12 @@ namespace BossMod.Expansion.ContentType.ContentName.BossName;
 
 public enum OID : uint
 {
+
 }
 
 public enum AID : uint
 {
+
 }
 
 {
@@ -38,7 +40,7 @@ public enum AID : uint
 }
 
 [ModuleInfo(BossModuleInfo.Maturity.WIP, Contributors = "YourNameHere", GroupType = BossModuleInfo.GroupType.CFC, GroupID = x, NameID = y)]
-public class BossName(WorldState ws, Actor primary) : BossModule(ws, primary, new(-600, -300), new ArenaBoundsCircle(20));
+public class BossName(WorldState ws, Actor primary) : BossModule(ws, primary, new(x, z), new ArenaBoundsXXX(20));
 ```
 
 There's a lot to break down here, so let's start from the top here:
@@ -83,6 +85,18 @@ Example of it in snd. Godbert functions the same way.
 
 
 * NameID = y -- ***_In place of y, you want to put the id of the boss that the module is for._** You can find this info under `bnpcname` in the spreadsheet.
+
+And the last line: 
+```c#
+public class BossName(WorldState ws, Actor primary) : BossModule(ws, primary, new(x, z), new ArenaBoundsXXX(20));
+```
+* `BossName` is once again the name of the boss that you've used through this whole document  
+* `new(x, z)` | x and z are the center/midpoint of your whole arena. Easy way to get this is if the boss recenters itself (if it does)    
+* `new ArenaBoundsXXX(y)` is the shape of the arena. You have 3 pre-defined ones, and 1 custom one  
+  * `new ArenaBoundsCircle(radius)` <-- Circle arena  
+  * `new ArenaBoundsSquare(radius)` <-- Square arena  
+  * `new ArenaBoundsRect(width, height)` <-- Rectangular arena, has more paramaters on top of what's here, but this is the basic  
+  * `new ArenaBoundsCustom()` <-- this one I have thankfully not had to mess with, but this is used if you have some really odd shapes (like the 70 alliance raid with thunder god for instance). Will have to write up a guide with this in the future.
 
 ### How to create attack hints for the minimap
 -- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise.
