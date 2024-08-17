@@ -56,7 +56,7 @@ The things that you need to edit:
 
 **_Do note: this is used in the rest of the script as well, so remember to reference it a lot_**  
 
-  * 01BossNameHere (In the case of eureka orthos for instance: DD60ServomechanicalMinotaur)  
+  * `01BossNameHere` (In the case of eureka orthos for instance: DD60ServomechanicalMinotaur)  
   * Number at the front to indicate what boss this is, or even which group of ads your currently dealing with  
   * BossNameHere is the name of the boss, all one word.
 
