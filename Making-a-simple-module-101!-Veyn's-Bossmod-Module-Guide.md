@@ -170,7 +170,7 @@ public class DD10Gancanagh(WorldState ws, Actor primary) : BossModule(ws, primar
 
 Once this is all created and done right, you just have to build the plugin yourself, and either load it up in game or through UIDev. 
 
-### How to create attack hints for the minimap. 
+## How to create attack hints for the minimap. 
 
 Now that the above is done and you've build the plugin, you should be able to start grabbing the important information from the replay's. Re-open the replay management ui, and find the replay that you have saved on your pc and re-open it. 
 
