@@ -134,7 +134,13 @@ And the last line:
 public class BossName(WorldState ws, Actor primary) : BossModule(ws, primary, new(x, z), new ArenaBoundsXXX(20));
 ```
 * `BossName` is once again the name of the boss that you've used through this whole document  
-* `new(x, z)` | x and z are the center/midpoint of your whole arena. Easy way to get this is if the boss recenters itself (if it does). Another way to check it out if with the plugin `Hyperborea`. Not only is it great for screenshots, but also great for just be able to walk in area's that the game normally wouldn't let you re-visit.      
+* `new(x, z)` | x and z are the center/midpoint of your whole arena. This will help keep the attacks (and you) on the screen. There's a couple of ways to do this: 
+  * Easy way to get this is if the boss recenters itself you can use the position of the boss to tell where the center of the arena is (best way to do it)
+  * Another way if there's an actor in the center of the arena that you can use (good example of one of the secondary mobs being in the DIRECT center
+![image](https://github.com/user-attachments/assets/4122176a-3d66-4b19-82a0-125d4019a691)
+  * Another suggestion is while you're facing the boss's, try and run edge to edge of the arena, can do some math from there to tell the center of the arena
+  * Last suggestion is the plugin `Hyperborea`, personally use this when it's an arena that is just a pain in the ass to get to at times, or just need to go out of my way to see just the arena.
+
 * `new ArenaBoundsXXX(y)` is the shape of the arena. You have 3 pre-defined ones, and 1 custom one  
   * `new ArenaBoundsCircle(radius)` <-- Circle arena  
   * `new ArenaBoundsSquare(radius)` <-- Square arena  
