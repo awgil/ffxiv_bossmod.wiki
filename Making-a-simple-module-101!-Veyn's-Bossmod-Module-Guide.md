@@ -276,6 +276,60 @@ vs if you were to have all the aoe's going off/disappearing whenever the cast di
 ![image](https://github.com/user-attachments/assets/66967ed1-881f-46d7-9260-7b28e99fc0fa)
 ![image](https://github.com/user-attachments/assets/4ecd1485-8378-4e23-9858-d96cbe6116b6)
 
-* Personally, I'd try and make it to where it's not visually overstimulating/easy to read. No reason to make it to where 
+* Personally, I'd try and make it to where it's not visually overstimulating/easy to read. No reason to make it to where it's going to be confusing to the player, while also not confusing the Ai TOO much.
 
--- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise, easy enough that
+### Testing/Loading the actions themselves
+
+So up to this point, you should have some of the actions written out, or at least one of them to test out. The way to test to see if it it works properly/if you even attached the right component. Here's where I'm currently sitting at writing up all the modules so far, but you can also just have 1 attack written out and still be in the same place. 
+
+```c#
+namespace BossMod.Endwalker.DeepDungeon.EurekaOrthos.DD10Gancanagh;
+
+public enum OID : uint
+{
+    Boss = 0x3D54, // R1.800, x?
+    PachypodiumMine = 0x3D55, // R1.500, x9
+}
+
+public enum AID : uint
+{
+    Attack = 6499, // Boss->player, no cast, single-target // direct auto attack
+    AuthoritativeShriek = 31477, // Boss->self, 3.0s cast, single-target, Activates the PachypodiumMine on the floor
+    MandrashockSingle = 31478, // 3D55->self, 5.0s cast, range 10 circle, Floor drones casting at the same time, usually within a pattern
+    MandrashockTitan = 32700, // 3D55->self, 8.0s cast, range 10 circle,  Floor drones casting in a titan-formation
+    Mandrastorm = 31479, // Boss->self, 5.0s cast, range 60 circle, Proximity AOE from boss ? distance (18.5f seems the the point where it will hit for flat damage)
+}
+
+class MandrashockSingle(BossModule module) : Components.SelfTargetedAOEs(module, ActionID.MakeSpell(AID.MandrashockSingle), new AOEShapeCircle(10f));
+class MandraShockTitan(BossModule module) : Components.SelfTargetedAOEs(module, ActionID.MakeSpell(AID.MandrashockTitan), new AOEShapeCircle(10f), 9); // made this 6 at the second to keep the safe spot shown for 3rd hit.
+class MandraStorm(BossModule module) : Components.SelfTargetedAOEs(module, ActionID.MakeSpell(AID.Mandrastorm), new AOEShapeCircle(18.5f));
+
+class DD10GancanaghStates : StateMachineBuilder
+{
+    public DD10GancanaghStates(BossModule module) : base(module)
+    {
+        TrivialPhase()
+          ;
+    }
+}
+
+[ModuleInfo(BossModuleInfo.Maturity.WIP, Contributors = "Ice", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 897, NameID = 12240)]
+public class DD10Gancanagh(WorldState ws, Actor primary) : BossModule(ws, primary, new(-300, -300), new ArenaBoundsSquare(20));
+```
+
+In `TrivialPhase()` this is where you place your attack modules that get activated/telegraphed in the mini-map. And should look something to the folowing:  
+```c#
+class DD10GancanaghStates : StateMachineBuilder
+{
+    public DD10GancanaghStates(BossModule module) : base(module)
+    {
+        TrivialPhase()
+            .ActivateOnEnter<MandrashockSingle>()
+            .ActivateOnEnter<MandraShockTitan>()
+            .ActivateOnEnter<AttackModuleNameHere>();
+    }
+}
+
+* `.ActivateOnEnter<AttackModuleNameHere>()` is how you have it load up with the module. `<AttackModuleNameHere>` is the name of the skill/spell itself that you decided to name it (Hopefully similar if not the same name as the skill/spell in question). For instance, `class MandrashockSingle(BossModule module)`, We're pulling `MandrashockSingle` and putting it in the `.ActivateOnEnter<>()`
+
+Once you have it put in there, you can build the plugin, load the replay, find the part where the skill goes off, and make sure it works properly! 
