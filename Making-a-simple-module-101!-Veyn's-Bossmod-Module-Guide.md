@@ -329,6 +329,7 @@ class DD10GancanaghStates : StateMachineBuilder
             .ActivateOnEnter<AttackModuleNameHere>();
     }
 }
+```
 
 * `.ActivateOnEnter<AttackModuleNameHere>()` is how you have it load up with the module. `<AttackModuleNameHere>` is the name of the skill/spell itself that you decided to name it (Hopefully similar if not the same name as the skill/spell in question). For instance, `class MandrashockSingle(BossModule module)`, We're pulling `MandrashockSingle` and putting it in the `.ActivateOnEnter<>()`
 
