@@ -260,7 +260,22 @@ If you would like to see the dropdown information i'm referencing
   * `AoeShape shape` <-- what shape is the aoe that is going off? The same logic that making the shape of the arena is applied here as well. 
   * `maxCasts` how many of these cast do you want being visible at once? Great if you have a series of the same attack going off in a sequence, but want it to only show (for a good example) 6 of the 9 cast that are going off, then have the last 3 show up after the first 3 go off. (the `MandrashockTitan` is a good example of this)
 
+```c#
+class MandraShockTitan(BossModule module) : Components.SelfTargetedAOEs(module, ActionID.MakeSpell(AID.MandrashockTitan), new AOEShapeCircle(10f), 6); // made this 6 at the second to keep the safe spot shown for 3rd hit.
+```
 
+this is a good example of limiting cast. Here the spell `MandrashockTitan` had 9 cast that normally go off in a sequence.  
 
+This is what it looks like when i limit the amount of cast down to 6 to help show the initial safe spot:  
+![image](https://github.com/user-attachments/assets/006f7e69-7c65-4e28-9fc7-8dea3235a4c9)
+![image](https://github.com/user-attachments/assets/4f20b723-6bfc-4668-bbd0-15931be7001b)
+![image](https://github.com/user-attachments/assets/169e306e-2034-46a1-b895-54615ed6dfa7)
 
--- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise.
+vs if you were to have all the aoe's going off/disappearing whenever the cast disappears  
+![image](https://github.com/user-attachments/assets/0667a7a3-764f-494a-81a9-2d9dc548a0e9)
+![image](https://github.com/user-attachments/assets/66967ed1-881f-46d7-9260-7b28e99fc0fa)
+![image](https://github.com/user-attachments/assets/4ecd1485-8378-4e23-9858-d96cbe6116b6)
+
+* Personally, I'd try and make it to where it's not visually overstimulating/easy to read. No reason to make it to where 
+
+-- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise, easy enough that
