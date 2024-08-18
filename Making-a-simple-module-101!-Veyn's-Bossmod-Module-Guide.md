@@ -230,12 +230,37 @@ You'll notice there's a lot of details here, so breaking it down:
 This is how mine is looking so far for example.
 
 ```c#
+public enum AID : uint
+{
     Attack = 6499, // Boss->player, no cast, single-target // direct auto attack
-    AuthoritativeShriek = 31477, // Boss->self, 3.0s cast, single-target // Activates the PachypodiumMine on the floor
-    MandrashockSingle = 31478, // 3D55->self, 5.0s cast, range 10 circle // Floor drones casting at the same time, usually within a pattern
-    MandrashockTitan = 32700, // 3D55->self, 8.0s cast, range 10 circle // Floor drones casting in a titan-formation
-    Mandrastorm = 31479, // Boss->self, 5.0s cast, range 60 circle // Proximity AOE from boss
+    AuthoritativeShriek = 31477, // Boss->self, 3.0s cast, single-target, Activates the PachypodiumMine on the floor
+    MandrashockSingle = 31478, // 3D55->self, 5.0s cast, range 10 circle, Floor drones casting at the same time, usually within a pattern
+    MandrashockTitan = 32700, // 3D55->self, 8.0s cast, range 10 circle,  Floor drones casting in a titan-formation
+    Mandrastorm = 31479, // Boss->self, 5.0s cast, range 60 circle, Proximity AOE from boss ? distance (18.5f seems the the point where it will hit for flat damage)
+}
 ```
+
+### How to create the actual ui information
+
+Now taking the above information from the `public enum AID : uint`, you can actually tie the modules to the attacks themselves. 
+
+Lets start off with `MandrashockSingle`. The end result of it would be (in a basic module, more complex attacks have more code attached to it, but that's a seperate thing at the second)
+```c#
+class MandrashockSingle(BossModule module) : Components.SelfTargetedAOEs(module, ActionID.MakeSpell(AID.MandrashockSingle), new AOEShapeCircle(10f));
+```
+
+Breaking everything down
+* `class MandrashockSingle(BossModule module) :` `MandrashockSingle` is the name of what you want to call the mechanic that is being displayed. Save everyone the trouble and match it up to the name of the module if it's just a simple attack. everything else is the same before and to the `:`    
+* `Components.TypeofAttack` <-- After you throw in `Components.` it will bring up the whole list of attacks that are currently build into the boss modules. **There is a lot**, but each one will tell you what information you need to fill in as you fill in the information. For the current example. It's going to be `Components.SelfTargetedAOEs`  
+* `Components.SelfTargetedAOEs` <-- this is the TYPE of aoe that is currently going off. This attack is being cast from the boss, and going on itself (as shown here `MandrashockSingle = 31478, // 3D55->self,`.  
+If you would like to see the dropdown information i'm referencing
+![image](https://github.com/user-attachments/assets/d1c03d7f-7d23-4d4e-895e-7d4633ce31c7)
+  * `BossModule module` <-- module
+  * `ActionID aid` <-- This is letting you tell *-what-* this attack is going to show up and disappear on the map with. Maybe the boss is casting one thing, and there's actually a hidden actor that is actually casting it separately? Maybe the attack is coming from 2 different sources, but you want them to show up and disappear in the same instance. It will usually look like `ActionID.MakeSpell(AID.Spelltiedtoattack)`
+  * `AoeShape shape` <-- what shape is the aoe that is going off? The same logic that making the shape of the arena is applied here as well. 
+  * `maxCasts` how many of these cast do you want being visible at once? Great if you have a series of the same attack going off in a sequence, but want it to only show (for a good example) 6 of the 9 cast that are going off, then have the last 3 show up after the first 3 go off. (the `MandrashockTitan` is a good example of this)
+
+
 
 
 -- This is still a wip, I currently went to go get food, but want to get some feedback on the above so far to make sure it's clear and concise.
