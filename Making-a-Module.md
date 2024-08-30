@@ -31,6 +31,11 @@ When you open up the replay manager, you can use the button at `1` to open a fil
 ## Coding/Creating Initial Module
 - If you weren't already, it helps having a coding software to do this (visual studio has a free version that everyone can use, if you like paid software I know some developers use FreeRider)
 
+You have two options, one is a bit more technical than the other but stay with me on this: 
+
+
+### Option 1 (Starting from fresh/learning how everything works)
+
 If you want an empty base to start off with, here's what you can paste into the new file:
 ```c#
 namespace BossMod.Expansion.ContentType.ContentName.BossName;
@@ -173,6 +178,47 @@ class DD10GancanaghStates : StateMachineBuilder
 [ModuleInfo(BossModuleInfo.Maturity.WIP, Contributors = "YourNameHere", GroupType = BossModuleInfo.GroupType.CFC, GroupID = 897, NameID = 1224)]
 public class DD10Gancanagh(WorldState ws, Actor primary) : BossModule(ws, primary, new(-300, -300), new ArenaBoundsSquare(20));
 ```
+
+### Option 1 (The more automated process)  
+In the `analysis` tab, it should drop down to the following:  
+![image](https://github.com/user-attachments/assets/dbfafabb-1e28-4513-aaf7-2629133eca71)  
+
+Within here, you will see _ALL_ of the actors that gets spawned in your recording. What you want to look for is the enemy/boss that you are currently making the module on. (For the sake of the example, I'm going to be using the floor 10 Boss "Gancanagh").  
+
+If there are multiple of the same name, you can confirm which one you're looking for by going to the "All actors" tab. It's usually the one that has the lower HP value, so if you need to scrub through the replay a bit to make sure you get the right one, that's 100% fine. 
+![image](https://github.com/user-attachments/assets/5858aa32-e406-4e22-a9c2-e14a28bd4a79)
+
+Once you've figured out the ID, match it to the one under `Participant info`, right click it, and it should bring up a little box that gives you two options. You want to press the one that says `Generate module stub (trivial states)`
+
+![image](https://github.com/user-attachments/assets/42fd231b-affd-4ba3-8e73-a1674da95405)
+
+Afterwards, it'll copy a starting code block for you to use in your module! For `Gancanagh` it'll look like the following:  
+```c#
+public enum OID : uint
+{
+    Boss = 0x3D54,
+    Helper = 0x233C,
+}
+
+class GancanaghStates : StateMachineBuilder
+{
+    public GancanaghStates(BossModule module) : base(module)
+    {
+        TrivialPhase();
+    }
+}
+
+[ModuleInfo(BossModuleInfo.Maturity.WIP, GroupType = BossModuleInfo.GroupType.CFC, GroupID = 897, NameID = 12240)]
+public class Gancanagh(WorldState ws, Actor primary) : BossModule(ws, primary, new(100, 100), new ArenaBoundsCircle(20));
+```
+
+and if you notice, it has GroupID and NameID already in there for you! The main things you'll need to add is:
+* `Contributors` to show who's made it
+* Change all the names to have the proper naming scheme (so in this case, D10Gancanagh)
+* include a namespace at the very top as well. 
+* fix the `ArenaBounds` as well, to match the shape of what arena you're currently fighting in.
+
+This is nice for once you get all the knowhow's of what works and doesn't.
 
 Once this is all created and done right, you just have to build the plugin yourself, and either load it up in game or through UIDev. 
 
