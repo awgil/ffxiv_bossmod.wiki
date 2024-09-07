@@ -28,6 +28,8 @@ Add the `RotationModuleManager manager` and `Actor player` parameters to the cla
 public sealed class StandardMCH(RotationModuleManager manager, Actor player) : RotationModule(manager, player)
 ```
 
+### Defining the Rotation Module
+
 Inside of the class, create a `public static RotationModuleDefinition` function with the method `Definition()`, like so:
 
 ```csharp
@@ -58,6 +60,8 @@ var res = new RotationModuleDefinition(
 return res;
 ```
 
+### Creating the Execute Function
+
 Underneath the `RotationModuleDefinition`, create a `public override void Execute()` function. In the function parameters, provide the following:
 1. `StrategyValues strategy` - strategies the rotation will implement, which we haven't covered yet
 2. `Actor? primaryTarget` - the target of the player
@@ -78,6 +82,8 @@ public override void Execute(
     return;
 }
 ```
+
+### Initial Results
 
 Your final file will look like this:
 
@@ -111,6 +117,8 @@ public sealed class StandardMCH(RotationModuleManager manager, Actor player) : R
     }
 }
 ```
+
+### Using Dev. Plugins
 
 Build the project and load up the development plugin in-game by following these steps:
 
