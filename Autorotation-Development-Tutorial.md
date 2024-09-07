@@ -2,7 +2,10 @@ For this small tutorial, we are going to be creating an autorotation for Machini
 
 This guide will assume you have some basic knowledge of C# and programming, but _a lot_ of what makes an autorotation good is the logic behind why you cast certain abilities when. So if you can't contribute code directly, you might be able to help with improving the rotation from a logic level!
 
-Rotations in VBM are completely stateless 
+<!---
+TODO: Expand on stateless rotations and how they differ from standard rotation plugins.
+Rotations in VBM are completely stateless.
+--->
 
 # Creating an Autorotation File
 
