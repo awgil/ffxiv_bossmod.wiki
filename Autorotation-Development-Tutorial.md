@@ -4,7 +4,7 @@ This guide will assume you have some basic knowledge of C# and programming, but 
 
 Rotations in VBM are completely stateless 
 
-## Creating an Autorotation File
+# Creating an Autorotation File
 
 In the `Autorotation` folder in the root of the `BossMod` project, navigate to the `Standard` folder and create a class called `StandardMCH.cs`. When you build the project later, the name of this file and details you add to it will show up in-game!
 
