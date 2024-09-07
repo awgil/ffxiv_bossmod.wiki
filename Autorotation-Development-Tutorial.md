@@ -7,7 +7,7 @@ TODO: Expand on stateless rotations and how they differ from standard rotation p
 Rotations in VBM are completely stateless.
 --->
 
-# Creating an Autorotation File
+# Creating an Autorotation Class
 
 In the `Autorotation` folder in the root of the `BossMod` project, navigate to the `Standard` folder and create a class called `StandardMCH.cs`. When you build the project later, the name of this file and details you add to it will show up in-game!
 
