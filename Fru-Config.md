@@ -1,4 +1,5 @@
 # NAUR Settings  
+*Assuming: R1 is P.Range | R2 is Caster (this is important for a specific setting)
 
 ## Phase 1
 ### P1 Bound of Faith (light party tethers): group assignments & flex priority (lower number flexes)
@@ -10,7 +11,8 @@
 Checkmark `Fall of Faith(cone tethers): odd groups go W (rather than N)
 
 ### P1 Explosions: tower fill priority (lower number goes north)
-To be filled out
+**Assuming R1 Is P. Range (BRD, DNC) & R2 Is Caster (PCT, RDM)**  
+![image](https://github.com/user-attachments/assets/7ed59838-259d-4377-80e1-7bbbaf32793f)
 
 ## Phase 2
 ### P2 Diamond Dust: Cardinal Assignments
@@ -29,7 +31,7 @@ P2 Diamond Dust: Supports go to CCW intercardinal
 ## Phase 3
 
 ### P3 Ultimate Relativity: spot assignments (lower number goes NW/SW)
-![image](https://github.com/user-attachments/assets/23653c82-8b31-461d-be01-9bde18f3a0dc)
+![image](https://github.com/user-attachments/assets/df7588f0-2012-43fa-bd3f-1a9586af551f)
 
 
 ### P3 Apocalypse: assignments (G1 CCW from N, G2 CW from NE, in case of conflict 'lower' number flexes)
