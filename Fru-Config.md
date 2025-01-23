@@ -1,0 +1,39 @@
+# NAUR Settings  
+
+## Phase 1
+### P1 Bound of Faith (light party tethers): group assignments & flex priority (lower number flexes)
+![image](https://github.com/user-attachments/assets/3f9e2d4f-5925-400e-bba3-eff1ddeef2f6)
+
+### Fall of Faith (cone tethers): conga priority (two people without tethers with lower priorities join odd group)
+![image](https://github.com/user-attachments/assets/012dc73a-9687-4d1b-916e-5839277e7cde)
+
+Checkmark `Fall of Faith(cone tethers): odd groups go W (rather than N)
+
+### P1 Explosions: tower fill priority (lower number goes north)
+To be filled out
+
+## Phase 2
+### P2 Diamond Dust: Cardinal Assignments
+![image](https://github.com/user-attachments/assets/2fdba1e0-b8a0-4076-924a-6be5be27e7cf)
+
+P2 Diamond Dust: Supports go to CCW intercardinal
+
+### P2 Diamond dust: knockback groups
+![image](https://github.com/user-attachments/assets/cb2e08c6-b91b-4e68-8137-1c0035d1035d)
+
+### P2 Light Rampant: conga spots (lower numbers to the west, assume CW rotation)
+![image](https://github.com/user-attachments/assets/b8877d62-d160-4bca-94f8-7b002f32a9c9)
+
+
+## Phase 3
+
+### P3 Ultimate Relativity: spot assignments (lower number goes NW/SW)
+![image](https://github.com/user-attachments/assets/23653c82-8b31-461d-be01-9bde18f3a0dc)
+
+
+### P3 Apocalypse: assignments (G1 CCW from N, G2 CW from NE, in case of conflict 'lower' number flexes)
+![image](https://github.com/user-attachments/assets/d5581171-32b4-4243-9e01-782e8da7b379)
+
+
+## Phase 4
+-> Yet to be included
