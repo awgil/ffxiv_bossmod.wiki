@@ -14,7 +14,8 @@ To be filled out
 
 ## Phase 2
 ### P2 Diamond Dust: Cardinal Assignments
-![image](https://github.com/user-attachments/assets/2fdba1e0-b8a0-4076-924a-6be5be27e7cf)
+![image](https://github.com/user-attachments/assets/33826b5b-939e-48a1-8258-e4eb14434b0f)
+
 
 P2 Diamond Dust: Supports go to CCW intercardinal
 
