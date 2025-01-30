@@ -5,7 +5,7 @@ This allows for better insight into things like full weave windows for OGCDs, an
 # How do I use it?
 The recommended approach involves recording all relevant replays for each pull that needs to be analyzed. Once the replay is opened, the `Events` section can be expanded, followed by the user's specific pull of interest (e.g. your best pull or one that presented many challenges). From there, select the button corresponding to the character (e.g. `WAR100 Firstname Lastname`). 
 
-The following screen will appear (_NOTE_: the selected replay must have a _Cooldown Plan_ enabled inside of it, or it will not show any tracks):
+The following screen will appear: (_NOTE_: the selected replay must have a _Cooldown Plan_ enabled inside of it, or it will not show any tracks!)
 
 ![image](https://github.com/user-attachments/assets/275925b6-a93e-4068-9018-6216ef885e3b)
 
@@ -15,11 +15,11 @@ Please note of the small arrow indicator on the timeline:
 
 ![image](https://github.com/user-attachments/assets/4ec699e6-9267-4be8-aa38-ec10274f5214)
 
-This indicator represents synchronization with the _Replay Viewer_'s timeline & playback. Because of this, it’s possible to click on the timeline to scroll to the exact point in time of interest. Example here is after the user clicks on the `14s` mark: 
+This indicator represents synchronization with the _Replay Viewer_'s timeline & playback. Because of this, it’s possible to click on the timeline to scroll to the exact point in time of interest. Example here is after the user clicks on the `13.9s` mark: 
 
 ![image](https://github.com/user-attachments/assets/56f56f2d-9991-4224-a126-2dbb9263b888)
 
-The user is immediately sent to their exact point of time of what was happening at `14s`.
+The user is immediately sent to their exact point in time of instance, showing what was exactly happening at the exact frame of `13.9s`.
 
 By expanding the `Party` dropdown menu, the coordinates of the user & all ally members at that moment are visible:
 
@@ -44,4 +44,4 @@ The resulting purple line will indicate the planned `AI Movement` path, with the
 # Cooldown Planner or Replay Planner?
 _**Preference.**_
 
-The standard Cooldown Planner is still recommended for those who don't require this level of detail, but this small primer highlights that such intricate planning is certainly achievable with `BossMod`. Overall, the `Replay Planner` enables very thorough planning and verification of the desired results, offering a level of detail far beyond what the standard vanilla planner provides. While a real pull will still be necessary after editing, in nearly every case, the adjustments will work past expectations.
+The standard vanilla `Cooldown Planner` is still recommended for those who don't require this level of detail, but this small primer highlights that such intricate planning is certainly achievable with `BossMod`. Overall, the `Replay Planner` enables very thorough planning and verification of the desired results, offering a level of detail far beyond what its origin provides. While a real pull will still be necessary after editing, in nearly every case, the adjustments will work past expectations.
