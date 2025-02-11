@@ -15,6 +15,8 @@ Fundamentally, everything that was done by AI before is now done by specialized 
 
 That's it - now you can select your new preset as usual (DTR bar, autorotation window, slash commands, ipcs) and it will perform everything old AI did.
 
+![image](https://github.com/user-attachments/assets/4bf327d3-0e8f-4550-8082-beebf142b21a)
+
 ## User guide: customizing AI preset
 
 - One thing you might want to do is, for trash in dungeons, automatically target enemy with highest remaining hp (so that enemies are aoed together efficiently). You can do that by adding new `General` strategy to the `Automatic targeting` module in a preset, changing Targeting option to `EnemyWithHighestPriority`, and then selecting `HighestCurHP` criterion
