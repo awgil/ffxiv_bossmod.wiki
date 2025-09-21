@@ -39,4 +39,9 @@ P2 Diamond Dust: Supports go to CCW intercardinal
 
 
 ## Phase 4
--> Yet to be included/wrote up because working on that now in pf
+### P4 Darklit Dragonsong: assignments (lower prio stay s more clockwise, lowest prio support takes N tower)
+<img width="707" height="290" alt="image" src="https://github.com/user-attachments/assets/ee309bc9-d346-499b-9862-179e032271eb" />
+
+### P4 Crystallize Time: assignments for claws (lower prio goes west)
+<img width="436" height="293" alt="image" src="https://github.com/user-attachments/assets/29130302-cb68-4afe-adcd-46a9ae6a8519" />
+
