@@ -17,6 +17,7 @@ Checkmark `Fall of Faith(cone tethers): odd groups go W (rather than N)
 
 ## Phase 2
 ### P2 Diamond Dust: Cardinal Assignments
+- This assumes that you have OT go East, and H2 Go south. Make sure to adjust accordingly if the group/if this strat gets updated
 ![image](https://github.com/user-attachments/assets/33826b5b-939e-48a1-8258-e4eb14434b0f)
 
 
