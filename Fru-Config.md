@@ -6,7 +6,8 @@
 ![image](https://github.com/user-attachments/assets/3f9e2d4f-5925-400e-bba3-eff1ddeef2f6)
 
 ### Fall of Faith (cone tethers): conga priority (two people without tethers with lower priorities join odd group)
-![image](https://github.com/user-attachments/assets/012dc73a-9687-4d1b-916e-5839277e7cde)
+- This assumes G1 is Left, G2 is Right
+<img width="710" height="330" alt="image" src="https://github.com/user-attachments/assets/905811b7-9bc1-46c0-9cc5-671c60aa46db" />
 
 Checkmark `Fall of Faith(cone tethers): odd groups go W (rather than N)
 
