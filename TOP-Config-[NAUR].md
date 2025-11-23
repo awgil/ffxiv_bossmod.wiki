@@ -1,6 +1,6 @@
 ## Phase 1
 Please note: This is assuming that group 2 (OT group) is starting North, and group 1 (MT group) is starting NW. This is how NAUR does it, but if you need a visual diagram to make sure, here it is:
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/e84103bf-186d-4505-817d-9ef19134981f" />
+<img width="854" height="480" alt="image" src="https://github.com/user-attachments/assets/e84103bf-186d-4505-817d-9ef19134981f" />
 
 ### P1 Program Loop
 <img width="732" height="322" alt="image" src="https://github.com/user-attachments/assets/4c8b916b-ba88-4ee5-9761-4388188bf18b" />
