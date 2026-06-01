@@ -8,12 +8,10 @@ As of 7.5.0.22, legacy AI is gone. However, the existing AI interface has been r
 
 ### Details
 
-The AI configuration window and AI server bar item now toggle the built-in `VBM AI` preset, which is part of VBM autorotation.
+The AI configuration window and AI server bar item now toggle the built-in `VBM Multibox` preset, which is part of VBM autorotation.
 
 If you'd like to switch to the VBM autorotation system, first turn on the autorotation window, which is in `Settings -> Autorotation`. Once you enable it, you'll see a window like this:
 
-<img width="502" height="215" alt="image" src="https://github.com/user-attachments/assets/35eb0a4e-b354-4775-a03f-97630e059b4e" />
+<img width="507" height="227" alt="image" src="https://github.com/user-attachments/assets/6fc77dc3-150c-49b8-b6ab-68438d272136" />
 
-As of 7.5.0.22, clicking on `AI: On/Off` in the server info bar is equivalent to clicking the `VBM AI` button in this window. You can also use the chat command `/vbm ar toggle VBM AI` to do the same thing.
-
-The `VBM Multibox` preset is also new. Its only responsibility is to tell `VBM AI` which player to stay close to. As before, you can select the target player in the dropdown in the AI configuration window.
+As of 7.5.0.22, clicking on `AI: On/Off` in the server info bar is equivalent to clicking the `VBM Multibox` button in this window. You can also use the chat command `/vbm ar toggle VBM Multibox` to do the same thing.
